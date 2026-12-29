@@ -652,7 +652,8 @@ pub mod rvv {
                 ".rept 4","vle32.v v4,({src})","vse32.v v4,({dst})",
                 "addi {src},{src},512","addi {dst},{dst},64",".endr",".option pop",
                 src=inout(reg) src=>_,
-                dst=inout(reg) dst=>_);
+                dst=inout(reg) dst=>_,
+                out("v4") _, out("v5") _, out("v6") _, out("v7") _,);
         }
     }
     #[inline(always)]
@@ -669,7 +670,11 @@ pub mod rvv {
                 "add {w},{w},{vl}","add {y},{y},{vl}","bnez {n},2b",".option pop",
                 vl=out(reg)_,inv=in(reg)inv_rms.to_bits(),one=in(reg)1f32.to_bits(),
                 r=inout(reg)r.as_mut_ptr()=>_,y=inout(reg)y.as_ptr()=>_,
-                w=inout(reg)w.as_ptr()=>_,n=inout(reg)r.len()=>_);
+                w=inout(reg)w.as_ptr()=>_,n=inout(reg)r.len()=>_,
+                out("ft0") _, out("ft1") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _,
+                out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _,
+                out("v22") _, out("v23") _, out("v24") _, out("v25") _, out("v26") _, out("v27") _, out("v28") _, out("v29") _,
+                out("v30") _, out("v31") _,);
         }
     }
     /// Gate may equal dst. A non-null up projection selects SwiGLU.
@@ -712,7 +717,13 @@ pub mod rvv {
                 "add {dst},{dst},{vl}","add {gate},{gate},{vl}","bnez {n},2b",".option pop",
                 cap=in(reg)cap as u32,c=in(reg)constants.as_ptr(),poly=in(reg)poly,end=in(reg)poly.add(8),
                 vl=out(reg)_,tmp=out(reg)_,gate=inout(reg)gate=>_,dst=inout(reg)dst=>_,
-                up=inout(reg)up=>_,n=inout(reg)n=>_
+                up=inout(reg)up=>_,n=inout(reg)n=>_,
+                out("ft0") _, out("ft1") _, out("ft2") _, out("ft3") _, out("ft4") _, out("ft5") _, out("ft6") _, out("ft7") _,
+                out("fa0") _, out("fa1") _, out("v0") _, out("v1") _, out("v2") _, out("v3") _, out("v4") _, out("v5") _,
+                out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _,
+                out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _,
+                out("v22") _, out("v23") _, out("v24") _, out("v25") _, out("v26") _, out("v27") _, out("v28") _, out("v29") _,
+                out("v30") _, out("v31") _,
             );
         }
     }
@@ -729,7 +740,10 @@ pub mod rvv {
                 "add {x},{x},{vl}","add {w},{w},{vl}","bnez {n},2b",".option pop",
                 vl=out(reg)_,x=inout(reg)x.as_mut_ptr()=>_,w=inout(reg)w.as_ptr()=>_,
                 n=inout(reg)x.len()=>_,weighted=in(reg)weighted as u32,
-                inv=in(reg)inv.to_bits(),offset=in(reg)offset.to_bits()
+                inv=in(reg)inv.to_bits(),offset=in(reg)offset.to_bits(),
+                out("ft0") _, out("ft1") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _,
+                out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _,
+                out("v22") _, out("v23") _,
             );
         }
     }
@@ -747,7 +761,10 @@ pub mod rvv {
                 "bne {x},{end},2b",".option pop",
                 inv=in(reg)inv.to_bits(),one=in(reg)1f32.to_bits(),
                 x=inout(reg)x.as_ptr()=>_,w=inout(reg)w.as_ptr()=>_,y=inout(reg)y.as_mut_ptr()=>_,
-                end=in(reg)x.as_ptr().add(x.len()),out("t0") _);
+                end=in(reg)x.as_ptr().add(x.len()),out("t0") _,
+                out("ft0") _, out("ft1") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _,
+                out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _,
+                out("v22") _, out("v23") _,);
         }
     }
     #[inline(always)]
@@ -758,7 +775,10 @@ pub mod rvv {
                 "fmv.w.x ft0,{scale}","li {n},128","2:","vsetvli {vl},{n},e32,m8,ta,ma",
                 "vle32.v v8,({x})","vle32.v v16,({g})","vfmul.vf v8,v8,ft0","vfmul.vv v8,v8,v16","vse32.v v8,({x})",
                 "sub {n},{n},{vl}","slli {vl},{vl},2","add {x},{x},{vl}","add {g},{g},{vl}","bnez {n},2b",".option pop",
-                scale=in(reg)scale.to_bits(),x=inout(reg)x=>_,g=inout(reg)g=>_,n=out(reg)_,vl=out(reg)_);
+                scale=in(reg)scale.to_bits(),x=inout(reg)x=>_,g=inout(reg)g=>_,n=out(reg)_,vl=out(reg)_,
+                out("ft0") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _, out("v14") _,
+                out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _, out("v22") _,
+                out("v23") _,);
         }
     }
     #[inline(always)]
@@ -770,7 +790,9 @@ pub mod rvv {
                 ".rept 4","vle32.v v4,({y})","vle32.v v8,({d})",
                 "vfmacc.vf v8,ft0,v4","vse32.v v8,({y})",
                 "addi {y},{y},64","addi {d},{d},512",".endr",".option pop",
-                y=inout(reg)y=>_,d=inout(reg)d=>_,alpha=in(reg)alpha.to_bits());
+                y=inout(reg)y=>_,d=inout(reg)d=>_,alpha=in(reg)alpha.to_bits(),
+                out("ft0") _, out("v4") _, out("v5") _, out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _,
+                out("v11") _,);
         }
     }
     #[inline(always)]
@@ -790,7 +812,9 @@ pub mod rvv {
                 "bnez {x},6f","addi {q},{q},1536","6:","bne {s},{end},2b",
                 "fence rw,rw",".option pop",
                 s=inout(reg)state=>_,end=in(reg)state+768,q=inout(reg)q=>_,
-                one=in(reg)1f32.to_bits(),skip=in(reg)14336,x=out(reg)_,p=out(reg)_,h=out(reg)_,n=out(reg)_);
+                one=in(reg)1f32.to_bits(),skip=in(reg)14336,x=out(reg)_,p=out(reg)_,h=out(reg)_,n=out(reg)_,
+                out("ft0") _, out("v4") _, out("v5") _, out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _,
+                out("v11") _,);
         }
     }
     /// Update 64 packed 12-byte row states from Dst. Poly has eight coefficients.
@@ -820,7 +844,12 @@ pub mod rvv {
                 "addi {d},{d},960","addi {s},{s},184","addi {sum},{sum},1024","bne {s},{end},2b",
                 "fence rw,rw",".option pop",
                 c=in(reg)constants.as_ptr(),p=in(reg)poly,ds=in(reg)64,ss=in(reg)12,
-                d=inout(reg)0xffbdc000u32=>_,sum=inout(reg)0xffbdd000u32=>_,s=inout(reg)state=>_,end=in(reg)state+768);
+                d=inout(reg)0xffbdc000u32=>_,sum=inout(reg)0xffbdd000u32=>_,s=inout(reg)state=>_,end=in(reg)state+768,
+                out("ft0") _, out("ft1") _, out("ft2") _, out("ft3") _, out("ft4") _, out("ft5") _, out("ft6") _, out("ft7") _,
+                out("v0") _, out("v4") _, out("v5") _, out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _,
+                out("v11") _, out("v12") _, out("v13") _, out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _,
+                out("v19") _, out("v20") _, out("v21") _, out("v22") _, out("v23") _, out("v24") _, out("v25") _, out("v26") _,
+                out("v27") _,);
         }
     }
     /// Update n nonempty 12-byte row states from Dst. Poly has eight coefficients.
@@ -844,7 +873,9 @@ pub mod rvv {
                 ".set lane,0",".rept 8","fsw fa5,lane({d})",".set lane,lane+8",".endr",
                 "addi {s},{s},12","addi {d},{d},64","addi {sum},{sum},64","bne {s},{end},2b",".option pop",
                 c=in(reg)constants.as_ptr(),p=in(reg)poly,lt=out(reg)_,v=out(reg)_,k=out(reg)_,
-                d=inout(reg)0xffbdc000u32=>_,sum=inout(reg)0xffbdd000u32=>_,s=inout(reg)state=>_,end=in(reg)state+n as u32*12);
+                d=inout(reg)0xffbdc000u32=>_,sum=inout(reg)0xffbdd000u32=>_,s=inout(reg)state=>_,end=in(reg)state+n as u32*12,
+                out("ft0") _, out("ft1") _, out("ft2") _, out("ft3") _, out("ft4") _, out("ft5") _, out("ft6") _, out("ft7") _,
+                out("fa0") _, out("fa1") _, out("fa2") _, out("fa3") _, out("fa4") _, out("fa5") _, out("fa6") _, out("fa7") _,);
         }
     }
     /// Read four 16-float faces spaced 512 bytes apart. Output BF16 faces
@@ -887,7 +918,12 @@ pub mod rvv {
                 "vsetivli zero,16,e32,m4,ta,ma",".if {decode}","vfredosum.vs v0,v24,v0",".endif",
                 "vmv.x.s {sum},v0",".option pop",
                 degree=const if DECODE {2} else {7},decode=const DECODE as u32,scores=in(reg)scores,end=in(reg)scores.wrapping_add(512),dst=inout(reg)dst=>_,stride=in(reg)2048,bias=in(reg)32767,
-                c=in(reg)c.as_ptr(),p=in(reg)p,max=inout(reg)max,sum=lateout(reg)sum,x=out(reg)_,tmp=out(reg)_);
+                c=in(reg)c.as_ptr(),p=in(reg)p,max=inout(reg)max,sum=lateout(reg)sum,x=out(reg)_,tmp=out(reg)_,
+                out("ft0") _, out("ft1") _, out("ft2") _, out("ft3") _, out("ft4") _, out("ft5") _, out("ft6") _, out("v0") _,
+                out("v4") _, out("v5") _, out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _,
+                out("v12") _, out("v13") _, out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _,
+                out("v20") _, out("v21") _, out("v22") _, out("v23") _, out("v24") _, out("v25") _, out("v26") _, out("v27") _,
+                out("v28") _, out("v29") _, out("v30") _, out("v31") _,);
         }
         (f32::from_bits(max), f32::from_bits(sum))
     }
@@ -925,7 +961,11 @@ pub mod rvv {
                 "vmv.x.s {sum},v0",".option pop",
                 x=in(reg)x.as_mut_ptr(),len=in(reg)x.len(),c=in(reg)c.as_ptr(),
                 p=in(reg)p,end=in(reg)p.add(8),max=inout(reg)max,sum=lateout(reg)sum,
-                a=out(reg)_,n=out(reg)_,vl=out(reg)_,tmp=out(reg)_);
+                a=out(reg)_,n=out(reg)_,vl=out(reg)_,tmp=out(reg)_,
+                out("ft0") _, out("ft1") _, out("ft2") _, out("ft3") _, out("ft4") _, out("ft5") _, out("ft6") _, out("v0") _,
+                out("v4") _, out("v5") _, out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _,
+                out("v12") _, out("v13") _, out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _,
+                out("v20") _, out("v21") _, out("v22") _, out("v23") _,);
         }
         (f32::from_bits(max), f32::from_bits(sum))
     }
@@ -946,7 +986,11 @@ pub mod rvv {
                 "addi {x},{x},64","addi {y},{y},64",
                 "addi {s},{s},64","addi {c},{c},64","bne {x},{end},2b",".option pop",
                 x=inout(reg)addr=>_,y=inout(reg)addr+256=>_,end=in(reg)addr+256,
-                s=inout(reg)table=>_,c=inout(reg)table+256=>_);
+                s=inout(reg)table=>_,c=inout(reg)table+256=>_,
+                out("v0") _, out("v1") _, out("v2") _, out("v3") _, out("v4") _, out("v5") _, out("v6") _, out("v7") _,
+                out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _, out("v14") _, out("v15") _,
+                out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _, out("v22") _, out("v23") _,
+                out("v24") _, out("v25") _, out("v26") _, out("v27") _,);
         }
     }
     #[inline(always)]
@@ -964,7 +1008,10 @@ pub mod rvv {
                 "bne {r},{end},2b",".option pop",
                 r=inout(reg)r=>_,w=inout(reg)w=>_,y=inout(reg)y=>_,end=in(reg)r+1024,
                 inv=in(reg)inv.to_bits(),one=in(reg)1f32.to_bits(),
-                round=in(reg)32767u32,op=in(reg)0x71400000u32,out("t0") _);
+                round=in(reg)32767u32,op=in(reg)0x71400000u32,out("t0") _,
+                out("ft0") _, out("ft1") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _,
+                out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _,
+                out("v22") _, out("v23") _,);
         }
     }
     #[inline(always)]
@@ -978,7 +1025,8 @@ pub mod rvv {
                 "fadd.s ft0,ft0,ft1","fadd.s ft0,ft0,ft2",
                 ".set norm_off,norm_off+128",".endr",
                 "fmv.x.w {bits},ft0",".option pop",
-                bits=out(reg)bits,base=in(reg)sums);
+                bits=out(reg)bits,base=in(reg)sums,
+                out("ft0") _, out("ft1") _, out("ft2") _,);
         }
         f32::from_bits(bits)
     }
@@ -997,7 +1045,9 @@ pub mod rvv {
                 "vse32.v v8,({d})","addi {d},{d},64",
                 "vse32.v v12,({d})","addi {d},{d},64",
                 "vse32.v v16,({d})",".option pop",
-                a=inout(reg)base=>_,d=inout(reg)dst=>_);
+                a=inout(reg)base=>_,d=inout(reg)dst=>_,
+                out("v4") _, out("v5") _, out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _,
+                out("v12") _, out("v13") _, out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _,);
         }
     }
     /// Write 32 strided 16-element faces from 512 floats or zero when inactive.
@@ -1015,7 +1065,9 @@ pub mod rvv {
                 "3:","vse16.v v12,({dst})","addi {src},{src},64",
                 "add {dst},{dst},{stride}","bne {src},{end},2b",".option pop",
                 live=in(reg)live as u32,src=inout(reg)src=>_,end=in(reg)src+2048,
-                dst=inout(reg)dst=>_,stride=in(reg)stride,bias=in(reg)32767);
+                dst=inout(reg)dst=>_,stride=in(reg)stride,bias=in(reg)32767,
+                out("v4") _, out("v5") _, out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _,
+                out("v12") _, out("v13") _,);
         }
     }
     /// Widen two 128-element BF16 vectors spaced 512 bytes apart.
@@ -1033,7 +1085,10 @@ pub mod rvv {
                 "addi {a},{a},64","addi {b},{b},64","addi {k},{k},128","addi {v},{v},128",
                 "vsetvli zero,zero,e16,m4,ta,ma","bne {a},{end},2b",".option pop",
                 a=inout(reg)src=>_,b=inout(reg)src+512=>_,end=in(reg)src+256,
-                k=inout(reg)kv=>_,v=inout(reg)kv+512=>_,out("t0") _);
+                k=inout(reg)kv=>_,v=inout(reg)kv+512=>_,out("t0") _,
+                out("v4") _, out("v5") _, out("v6") _, out("v7") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _,
+                out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _, out("v22") _, out("v23") _,
+                out("v24") _, out("v25") _, out("v26") _, out("v27") _, out("v28") _, out("v29") _, out("v30") _, out("v31") _,);
         }
     }
     /// Round n floats in blocks of 32 and form SFPLOADI words in place.
@@ -1047,7 +1102,9 @@ pub mod rvv {
                 "vsrl.vi v8,v8,16","vor.vx v8,v8,{op}","vse32.v v8,({a})",
                 "addi {a},{a},128","bne {a},{end},2b",".option pop",
                 a=inout(reg)a=>_,end=in(reg)a+n*4,
-                round=in(reg)32767u32,op=in(reg)0x71400000u32,out("t0") _);
+                round=in(reg)32767u32,op=in(reg)0x71400000u32,out("t0") _,
+                out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _, out("v14") _, out("v15") _,
+                out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _, out("v22") _, out("v23") _,);
         }
     }
     #[inline(always)]
@@ -1060,7 +1117,10 @@ pub mod rvv {
                 "vfmul.vf v8,v8,ft0","vfmacc.vf v8,ft1,v16","vse32.v v8,({x})",
                 "addi {x},{x},128","addi {y},{y},128","bne {x},{end},2b",".option pop",
                 out("t0") _,x=inout(reg)acc.as_mut_ptr()=>_,y=inout(reg)v.as_ptr()=>_,
-                end=in(reg)acc.as_ptr().add(128),a=in(reg)a.to_bits(),b=in(reg)b.to_bits()
+                end=in(reg)acc.as_ptr().add(128),a=in(reg)a.to_bits(),b=in(reg)b.to_bits(),
+                out("ft0") _, out("ft1") _, out("v8") _, out("v9") _, out("v10") _, out("v11") _, out("v12") _, out("v13") _,
+                out("v14") _, out("v15") _, out("v16") _, out("v17") _, out("v18") _, out("v19") _, out("v20") _, out("v21") _,
+                out("v22") _, out("v23") _,
             );
         }
     }
